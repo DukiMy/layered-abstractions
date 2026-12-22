@@ -1,0 +1,18 @@
+<svg data-d-component="svg" fill="currentColor" height="230px" style="color:rgb(237, 237, 237)" viewBox="0 0 320 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(0 83)">
+    <path d="M80 48 L160 84 L240 48 L240 55 L160 91 L80 55 Z" fill="#475569" stroke="currentColor" stroke-width="0.7"/>
+    <path d="M160 12 L240 48 L160 84 L80 48 Z" fill="#526176" stroke="currentColor" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(0 58)">
+    <path d="M80 48 L160 84 L240 48 L240 55 L160 91 L80 55 Z" fill="#475569" stroke="currentColor" stroke-width="0.7"/>
+    <path d="M160 12 L240 48 L160 84 L80 48 Z" fill="#64748b" stroke="currentColor" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(0 33)">
+    <path d="M80 48 L160 84 L240 48 L240 55 L160 91 L80 55 Z" fill="#475569" stroke="currentColor" stroke-width="0.7"/>
+    <path d="M160 12 L240 48 L160 84 L80 48 Z" fill="#7c8da3" stroke="currentColor" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(0 8)">
+    <path d="M80 48 L160 84 L240 48 L240 55 L160 91 L80 55 Z" fill="#475569" stroke="currentColor" stroke-width="0.7"/>
+    <path d="M160 12 L240 48 L160 84 L80 48 Z" fill="#94a3b8" stroke="currentColor" stroke-width="0.8"/>
+  </g>
+</svg>
