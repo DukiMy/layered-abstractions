@@ -17,6 +17,7 @@ init_node(Data* data)
   if (data == NULL)
   {
     LOG_STDERR(ENODATA, __LINE__ - 2);
+    return NULL;
   }
 
   SingleLinkNode* new = NULL;
@@ -91,6 +92,12 @@ destroy_node(SingleLinkNode* to_destroy)
 int
 destroy_next(SingleLinkNode* to_destroy_next)
 {
+  if (SingleLinkNode == NULL)
+  {
+    LOG_STDERR(ENODATA, __LINE__ - 2);
+    return false;
+  }
+
   free(to_destroy_next->next);
 
   return true;

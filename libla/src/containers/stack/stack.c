@@ -34,6 +34,12 @@ push(Stack* to_push, SingleLinkNode* node)
     LOG_STDERR(ENODATA, __LINE__ - 2);
     return false;
   }
+  // Abort for duplicate node-insertions.
+  if (node == to_push->top)
+  {
+    LOG_STDERR(EINVAL, __LINE__ - 2);
+    return false;
+  }
 
   assign_next(node, to_push->top);
   to_push->top = node;

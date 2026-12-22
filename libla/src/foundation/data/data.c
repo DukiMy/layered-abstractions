@@ -60,6 +60,12 @@ display_data(const Data* data)
 int
 destroy_data(Data* data)
 {
+  if (data->val == NULL)
+  {
+    LOG_STDERR(ENOMEM, __LINE__ - 2);
+    return false;
+  }
+
   free(data->val);
   data->len = 0;
   free(data);
