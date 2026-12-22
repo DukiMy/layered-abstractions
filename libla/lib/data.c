@@ -17,7 +17,7 @@ init_data(const void* dp,
 {
   if (dp == NULL || len == 0)
   {
-    LOG_STDERR(EINVAL, __LINE__);
+    LOG_STDERR(EINVAL, __LINE__ - 2);
     return NULL;
   }
 
@@ -25,7 +25,7 @@ init_data(const void* dp,
 
   if (data == NULL)
   {
-    LOG_STDERR(ENOMEM, __LINE__);
+    LOG_STDERR(ENOMEM, __LINE__ - 2);
     return NULL;
   }
 
@@ -34,7 +34,7 @@ init_data(const void* dp,
   if (data->val == NULL)
   {
     free(data);
-    LOG_STDERR(ENOMEM, __LINE__);
+    LOG_STDERR(ENOMEM, __LINE__ - 2);
     return NULL;
   }
 
