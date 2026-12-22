@@ -9,6 +9,7 @@
  */
 
 #ifndef SINGLE_LINK_NODE_H
+#define SINGLE_LINK_NODE_H
 
 #include "data.h"
 #include "error.h"

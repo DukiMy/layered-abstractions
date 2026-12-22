@@ -9,6 +9,7 @@
  */
 
 #ifndef STACK_H
+#define STACK_H
 
 #include <la/single_link_node.h>
 
