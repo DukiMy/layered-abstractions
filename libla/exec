@@ -1,0 +1,85 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+program='abstract.out'
+
+build_program() {
+  echo "Building..."
+  gcc \
+    -Wall \
+    -Wextra \
+    -Werror \
+    -Wpedantic \
+    -Wconversion \
+    -Wsign-conversion \
+    -Wshadow \
+    -Wformat=2 \
+    -Wstrict-prototypes \
+    -Wmissing-prototypes \
+    -Wnull-dereference \
+    -Wundef \
+    -Wvla \
+    -fsanitize=address,undefined \
+    -fno-sanitize-recover=all \
+    -fanalyzer \
+    -fno-omit-frame-pointer \
+    -g3 \
+    -O0 \
+    -std=c99 \
+    stack_main.c \
+    lib/stack.c \
+    lib/single_link_node.c \
+    lib/data.c \
+    -o $program
+}
+
+run_gdb() {
+  echo "Running..."
+  exec gdb -q $program
+}
+
+run_program() {
+  ./$program
+}
+
+perf_test() {
+  echo "creating benchmarks dir"
+  mkdir -p benchmarks
+  echo "created benchmarks dir"
+
+  echo "creating lorem data"
+  lorem -p 1000 |
+    tr -s '[:space:]' '\n' |
+    sed '/^$/d' > benchmarks/input.txt
+  echo "Created lorem data"
+
+  echo "Running hyperfine"
+  hyperfine \
+    --shell=bash \
+    --warmup 10 \
+    --runs 1000 \
+    --style full \
+    --time-unit millisecond \
+    --export-json benchmarks/results.json \
+    --export-csv benchmarks/results.csv \
+    --export-markdown benchmarks/results.md \
+    --command-name "Stack benchmark (1000 words)" \
+    'mapfile -t args < benchmarks/input.txt;
+     exec ./abstract.out "${args[@]}"'
+  echo "Ran hyperfine"
+}
+
+build_program
+
+if [[ $1 == "gdb" ]]; then
+  run_gdb
+fi
+
+if [[ -z "${1:-}" ]]; then
+  run_program
+fi
+
+if [[ $1 == "test" ]]; then
+  perf_test
+fi
+

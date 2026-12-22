@@ -1,0 +1,87 @@
+/*
+ * stack.c 
+ */
+
+#include "stack.h"
+
+struct Stack {
+  SingleLinkNode* top;
+  size_t size;
+};
+
+Stack*
+init_stack()
+{
+  Stack* to_init = NULL;
+
+  if ((to_init = malloc(sizeof(Stack))) == NULL)
+  {
+    LOG_STDERR(ENOMEM, __LINE__ - 2);
+    return NULL;
+  }
+
+  to_init->top = NULL;
+  to_init->size = 0;
+
+  return to_init;
+}
+
+int
+push(Stack* to_push, SingleLinkNode* node)
+{
+  if (to_push == NULL || node == NULL)
+  {
+    LOG_STDERR(ENODATA, __LINE__ - 2);
+    return false;
+  }
+
+  assign_next(node, to_push->top);
+  to_push->top = node;
+  to_push->size += 1;
+
+  return true;
+}
+
+SingleLinkNode*
+pop(Stack* to_pop)
+{
+  if (to_pop->size == 0)
+  {
+    LOG_STDERR(ENODATA, __LINE__ - 2);
+    return NULL;
+  }
+
+  SingleLinkNode* popped = to_pop->top;
+  to_pop->top = get_next(popped);
+
+  assign_next(popped, NULL);
+  to_pop->size -= 1;
+
+  return popped;
+}
+
+Data*
+peek(Stack* to_peek)
+{
+  if (to_peek->size == 0)
+    return NULL;
+
+  return get_data(to_peek->top);
+}
+
+size_t
+get_size(Stack* to_measure)
+{
+  return to_measure->size;
+}
+
+int
+destroy_stack(Stack* to_destroy)
+{
+  while (to_destroy->size > 0) {
+    destroy_node(pop(to_destroy));
+  }
+
+  free(to_destroy);
+  return true;
+}
