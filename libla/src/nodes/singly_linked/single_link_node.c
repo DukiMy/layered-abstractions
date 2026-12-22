@@ -90,15 +90,17 @@ destroy_node(SingleLinkNode* to_destroy)
 }
 
 int
-destroy_next(SingleLinkNode* to_destroy_next)
+destroy_next(SingleLinkNode* current)
 {
-  if (SingleLinkNode == NULL)
+  if (current == NULL)
   {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    LOG_STDERR(EINVAL, __LINE__ - 2);
     return false;
   }
 
-  free(to_destroy_next->next);
+  SingleLinkNode* victim = current->next;
+  current->next = victim->next;
+  destroy_node(victim);
 
   return true;
 }
