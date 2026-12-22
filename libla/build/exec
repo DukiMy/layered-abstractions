@@ -26,10 +26,10 @@ build_program() {
     -g3 \
     -O0 \
     -std=c99 \
-    stack_main.c \
-    lib/stack.c \
-    lib/single_link_node.c \
-    lib/data.c \
+    ../tests/stack_main.c \
+    ../src/containers/stack/stack.c \
+    ../src/nodes/singly_linked/single_link_node.c \
+    ../src/foundation/data/data.c \
     -o $program
 }
 
