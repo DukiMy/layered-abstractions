@@ -1,5 +1,5 @@
 /*
- * node.h 
+ * single_link_node.h 
  *
  * Author: Durim Miziraj
  *
@@ -7,6 +7,8 @@
  * the postulates of the Hoare triple, wherever
  * applicable.
  */
+
+#ifndef SINGLE_LINK_NODE_H
 
 #include "data.h"
 #include "error.h"
@@ -118,4 +120,6 @@ destroy_node(SingleLinkNode* to_destroy);
  */
 int
 destroy_next(SingleLinkNode* to_destroy_next);
+
+#endif /* ifndef SINGLE_LINK_NODE_H */
 

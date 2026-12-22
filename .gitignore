@@ -1,2 +1,2 @@
-# Executables
-*.out
+# All executables.
+**/*.out

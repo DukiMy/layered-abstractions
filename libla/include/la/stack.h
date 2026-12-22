@@ -8,7 +8,9 @@
  * it is applicable.
  */
 
-#include "single_link_node.h"
+#ifndef STACK_H
+
+#include <la/single_link_node.h>
 
 typedef struct Stack Stack;
 
@@ -100,4 +102,6 @@ get_size(Stack* size);
  */
 int
 destroy_stack(Stack* to_destroy);
+
+#endif /* ifndef STACK_H */
 

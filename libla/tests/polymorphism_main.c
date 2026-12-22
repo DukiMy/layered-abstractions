@@ -3,7 +3,7 @@
  */
 
 #include <string.h>
-#include "lib/data.h"
+#include <la/data.h>
 
 int main(int argc, char *argv[])
 {

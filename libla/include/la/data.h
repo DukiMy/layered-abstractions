@@ -2,10 +2,12 @@
  * data.c
  */
 
+#ifndef LA_DATA_H
+#define LA_DATA_H
+
+#include <la/error.h>
 #include <stdbool.h>
 #include <stdlib.h>
-
-#include "error.h"
 
 typedef struct Data Data;
 
@@ -29,3 +31,4 @@ display_double(const void* val);
 void
 display_string(const void* val);
 
+#endif /* ifndef LA_DATA_H */

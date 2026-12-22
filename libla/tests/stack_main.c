@@ -3,7 +3,7 @@
  */
 
 #include <stdio.h>
-#include "lib/stack.h"
+#include <la/stack.h>
 
 int
 main(int argc, char *argv[])

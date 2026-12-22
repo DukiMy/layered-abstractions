@@ -2,6 +2,9 @@
  * error.h 
  */
 
+#ifndef LA_ERROR_H
+#define LA_ERROR_H
+
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
@@ -22,3 +25,4 @@
     errno = log_error_code_;              \
   } while (0)
 
+#endif /* ifndef LA_ERROR_H */

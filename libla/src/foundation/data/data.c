@@ -2,7 +2,7 @@
  * data.c
  */
 
-#include "data.h"
+#include <la/data.h>
 
 struct Data {
   void* val;

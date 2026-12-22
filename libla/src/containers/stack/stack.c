@@ -2,7 +2,7 @@
  * stack.c 
  */
 
-#include "stack.h"
+#include <la/stack.h>
 
 struct Stack {
   SingleLinkNode* top;

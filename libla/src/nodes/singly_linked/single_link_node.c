@@ -4,7 +4,7 @@
  * Singly linked node.
  */
 
-#include "single_link_node.h"
+#include <la/single_link_node.h>
 
 struct SingleLinkNode {
   Data* val;

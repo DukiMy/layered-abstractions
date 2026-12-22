@@ -1,10 +1,20 @@
-#!/usr/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-program='abstract.out'
+readonly SCRIPT_DIR="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")"
+readonly ROOT_DIR="$(dirname -- "$SCRIPT_DIR")"
+
+readonly SRC_DIR="$ROOT_DIR/src"
+readonly BUILD_DIR="$ROOT_DIR/build"
+readonly TEST_DIR="$ROOT_DIR/tests"
+readonly BENCH_DIR="$TEST_DIR/benchmarks"
+readonly PROGRAM="$BUILD_DIR/abstract.out"
+
+mkdir -p "$BUILD_DIR"
 
 build_program() {
   echo "Building..."
+
   gcc \
     -Wall \
     -Wextra \
@@ -26,60 +36,76 @@ build_program() {
     -g3 \
     -O0 \
     -std=c99 \
-    ../tests/stack_main.c \
-    ../src/containers/stack/stack.c \
-    ../src/nodes/singly_linked/single_link_node.c \
-    ../src/foundation/data/data.c \
-    -o $program
+    -I"$ROOT_DIR/include" \
+    "$TEST_DIR/stack_main.c" \
+    "$SRC_DIR/containers/stack/stack.c" \
+    "$SRC_DIR/nodes/singly_linked/single_link_node.c" \
+    "$SRC_DIR/foundation/data/data.c" \
+    -o "$PROGRAM"
 }
 
 run_gdb() {
-  echo "Running..."
-  exec gdb -q $program
+  echo "Running GDB..."
+  exec gdb -q "$PROGRAM"
 }
 
 run_program() {
-  ./$program
+  "$PROGRAM"
 }
 
 perf_test() {
-  echo "creating benchmarks dir"
-  mkdir -p benchmarks
-  echo "created benchmarks dir"
+  local commit_hash
+  local result_dir
+  local input_file
 
-  echo "creating lorem data"
+  commit_hash="$(git -C "$ROOT_DIR" rev-parse HEAD)"
+  result_dir="$BENCH_DIR/$commit_hash"
+  input_file="$result_dir/input.txt"
+
+  echo "Creating benchmark directory..."
+  mkdir -p "$result_dir"
+
+  echo "Generating lorem data..."
   lorem -p 1000 |
     tr -s '[:space:]' '\n' |
-    sed '/^$/d' > benchmarks/input.txt
-  echo "Created lorem data"
+    sed '/^$/d' > "$input_file"
 
-  echo "Running hyperfine"
+  echo "Running hyperfine..."
+
+  export PROGRAM
+  export INPUT_FILE="$input_file"
+
   hyperfine \
     --shell=bash \
     --warmup 10 \
     --runs 1000 \
     --style full \
     --time-unit millisecond \
-    --export-json benchmarks/results.json \
-    --export-csv benchmarks/results.csv \
-    --export-markdown benchmarks/results.md \
-    --command-name "Stack benchmark (1000 words)" \
-    'mapfile -t args < benchmarks/input.txt;
-     exec ./abstract.out "${args[@]}"'
-  echo "Ran hyperfine"
+    --export-json "$result_dir/results.json" \
+    --export-csv "$result_dir/results.csv" \
+    --export-markdown "$result_dir/results.md" \
+    --command-name "Stack benchmark" \
+    'mapfile -t args < "$INPUT_FILE" &&
+     exec "$PROGRAM" "${args[@]}"'
+
+  echo "Benchmark results saved to $result_dir"
 }
 
-build_program
-
-if [[ $1 == "gdb" ]]; then
-  run_gdb
-fi
-
-if [[ -z "${1:-}" ]]; then
-  run_program
-fi
-
-if [[ $1 == "test" ]]; then
-  perf_test
-fi
-
+case "${1:-}" in
+  "")
+    build_program
+    run_program
+    ;;
+  gdb)
+    build_program
+    run_gdb
+    ;;
+  test)
+    build_program
+    perf_test
+    ;;
+  *)
+    printf 'Usage: %s [gdb|test]\n' "$0" >&2
+    exit 1
+    ;;
+esac
