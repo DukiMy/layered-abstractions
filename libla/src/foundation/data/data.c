@@ -11,11 +11,11 @@ struct Data {
 };
 
 Data*
-init_data(const void* dp,
+init_data(const void* abstr_p,
           size_t len,
           void (*display)(const void*))
 {
-  if (dp == NULL || len == 0)
+  if (abstr_p == NULL || len == 0)
   {
     LOG_STDERR(EINVAL, __LINE__ - 2);
     return NULL;
@@ -38,15 +38,23 @@ init_data(const void* dp,
     return NULL;
   }
 
-  memcpy(data->val, dp, len);
+  memcpy(data->val, abstr_p, len);
 
   data->len = len;
+
+  if (display == NULL)
+  {
+    free(data);
+    LOG_STDERR(EINVAL, __LINE__ - 2);
+    return NULL;
+  }
+
   data->display = display;
 
   return data;
 }
 
-int
+intkk
 display_data(const Data* data)
 {
   if (data == NULL || data->display == NULL)
@@ -75,18 +83,36 @@ destroy_data(Data* data)
 void
 display_int(const void* val)
 {
+  if (val == NULL)
+  {
+    LOG_STDERR(EINVAL, __LINE__ - 2);
+    return;
+  }
+
   printf("%d\n", *(const int*)val);
 }
 
 void
 display_double(const void* val)
 {
+  if (val == NULL)
+  {
+    LOG_STDERR(EINVAL, __LINE__ - 2);
+    return;
+  }
+
   printf("%f\n", *(const double*)val);
 }
 
 void
 display_string(const void* val)
 {
+  if (val == NULL)
+  {
+    LOG_STDERR(EINVAL, __LINE__ - 2);
+    return;
+  }
+
   printf("%s\n", (const char*)val);
 }
 
