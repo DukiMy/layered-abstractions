@@ -16,6 +16,7 @@ build_program() {
   echo "Building..."
 
   gcc \
+    -Iinclude \
     -Wall \
     -Wextra \
     -Werror \
