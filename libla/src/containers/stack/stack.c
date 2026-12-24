@@ -5,6 +5,9 @@
 #include <la/error.h>
 #include <la/log.h>
 #include <la/stack.h>
+#include <la/single_link_node.h>
+#include <stdlib.h>
+#include <la/data.h>
 
 struct Stack {
   SingleLinkNode* top;
@@ -12,11 +15,11 @@ struct Stack {
 };
 
 Stack*
-init_stack()
+init_stack(void)
 {
-  Stack* to_init = NULL;
+  Stack* to_init = malloc(sizeof(Stack));
 
-  if ((to_init = malloc(sizeof(Stack))) == NULL)
+  if (to_init == NULL)
   {
     la_set_errno(LA_OUT_OF_MEMORY);
     (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
@@ -76,7 +79,9 @@ Data*
 peek(Stack* to_peek)
 {
   if (to_peek->size == 0)
+  {
     return NULL;
+  }
 
   return get_data(to_peek->top);
 }
