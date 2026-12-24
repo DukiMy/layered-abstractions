@@ -30,8 +30,6 @@
 #ifndef LA_DATA_H
 #define LA_DATA_H
 
-#include <la/error.h>
-#include <stdbool.h>
 #include <stdlib.h>
 
 typedef struct Data Data;

@@ -2,7 +2,13 @@
  * data.c
  */
 
+#include <la/error.h>
+#include <stdbool.h>
+#include <stdlib.h>
 #include <la/data.h>
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
 
 struct Data {
   void* val;
@@ -56,7 +62,9 @@ int
 display_data(const Data* data)
 {
   if (data == NULL || data->display == NULL)
+  {
     return false;
+  }
 
   data->display(data->val);
 

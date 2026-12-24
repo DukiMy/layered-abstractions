@@ -5,11 +5,7 @@
 #ifndef LA_ERROR_H
 #define LA_ERROR_H
 
-#include <errno.h>
-#include <stdio.h>
-#include <string.h>
-
-#define LOG_STDERR(err, line)             \
+#define LOG_STDERR(err , line)            \
   do {                                    \
     const int log_error_code_ = (err);    \
                                           \
