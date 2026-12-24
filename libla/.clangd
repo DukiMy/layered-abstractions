@@ -1,16 +1,46 @@
 Diagnostics:
-  UnusedIncludes: Strict
   MissingIncludes: Strict
+  UnusedIncludes: Strict
 
   ClangTidy:
     Add:
+      # Correctness
       - bugprone-*
       - cert-*
-      - performance-*
-      - portability-*
-      - readability-braces-around-statements
-      - readability-redundant-control-flow
       - misc-redundant-expression
 
-    FastCheckFilter: Loose
+      # Architecture
+      - misc-header-include-cycle
+      - misc-redundant-declaration
+      - misc-unused-parameters
 
+      # Portability and performance
+      - portability-*
+      - performance-*
+
+      # Readability
+      - readability-avoid-nested-conditional-operator
+      - readability-braces-around-statements
+      - readability-duplicate-include
+      - readability-function-cognitive-complexity
+      - readability-function-size
+      - readability-inconsistent-declaration-parameter-name
+      - readability-misleading-indentation
+      - readability-non-const-parameter
+      - readability-redundant-control-flow
+
+    CheckOptions:
+      readability-function-cognitive-complexity.DescribeBasicIncrements: 'true'
+      readability-function-cognitive-complexity.Threshold: '15'
+
+      readability-function-size.LineThreshold: '80'
+      readability-function-size.NestingThreshold: '3'
+      readability-function-size.ParameterThreshold: '6'
+      readability-function-size.StatementThreshold: '40'
+
+      readability-braces-around-statements.ShortStatementLines: '0'
+
+      bugprone-unused-return-value.AllowCastToVoid: 'true'
+      bugprone-unused-return-value.CheckedFunctions: '^(::)?(push|pop|init_stack|init_node|init_data|assign_next|assign_val|destroy_node|destroy_data|destroy_stack|la_log_error)$'
+
+    FastCheckFilter: Loose

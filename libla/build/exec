@@ -16,25 +16,25 @@ build_program() {
   echo "Building..."
 
   gcc \
+    -O0 \
     -Wall \
-    -Wextra \
-    -Werror \
-    -Wpedantic \
     -Wconversion \
-    -Wsign-conversion \
-    -Wshadow \
+    -Werror \
+    -Wextra \
     -Wformat=2 \
-    -Wstrict-prototypes \
     -Wmissing-prototypes \
     -Wnull-dereference \
+    -Wpedantic \
+    -Wshadow \
+    -Wsign-conversion \
+    -Wstrict-prototypes \
     -Wundef \
     -Wvla \
-    -fsanitize=address,undefined \
-    -fno-sanitize-recover=all \
     -fanalyzer \
     -fno-omit-frame-pointer \
+    -fno-sanitize-recover=all \
+    -fsanitize=address,undefined \
     -g3 \
-    -O0 \
     -std=c99 \
     -I"$ROOT_DIR/include" \
     "$TEST_DIR/stack_main.c" \
