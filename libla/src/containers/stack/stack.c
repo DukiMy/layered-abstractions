@@ -49,7 +49,13 @@ push(Stack* to_push, SingleLinkNode* node)
     return false;
   }
 
-  assign_next(node, to_push->top);
+  if (!assign_next(node, to_push->top))
+  {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
+    return false;
+  }
+  
   to_push->top = node;
   to_push->size += 1;
 
@@ -69,7 +75,13 @@ pop(Stack* to_pop)
   SingleLinkNode* popped = to_pop->top;
   to_pop->top = get_next(popped);
 
-  assign_next(popped, NULL);
+  if (!assign_next(popped, NULL))
+  {
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
+    return NULL;
+  }
+
   to_pop->size -= 1;
 
   return popped;
@@ -96,7 +108,10 @@ int
 destroy_stack(Stack* to_destroy)
 {
   while (to_destroy->size > 0) {
-    destroy_node(pop(to_destroy));
+    if (! destroy_node(pop(to_destroy)))
+    {
+      return false;
+    }
   }
 
   free(to_destroy);

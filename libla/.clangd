@@ -44,3 +44,10 @@ Diagnostics:
       bugprone-unused-return-value.CheckedFunctions: '^(::)?(push|pop|init_stack|init_node|init_data|assign_next|assign_val|destroy_node|destroy_data|destroy_stack|la_log_error)$'
 
     FastCheckFilter: Loose
+---
+If:
+  PathMatch: 'src/foundation/error/error\.c'
+
+Diagnostics:
+  MissingIncludes: None
+

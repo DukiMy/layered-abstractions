@@ -11,7 +11,9 @@
 #ifndef STACK_H
 #define STACK_H
 
+#include <la/data.h>
 #include <la/single_link_node.h>
+#include <stdlib.h>
 
 typedef struct Stack Stack;
 
@@ -89,7 +91,7 @@ peek(Stack* to_peek);
  * nodes in the stack.
  */
 size_t
-get_size(Stack* size);
+get_size(Stack* to_measure);
 
 /**
  * The Stack pointer must be initiated by the fu-
