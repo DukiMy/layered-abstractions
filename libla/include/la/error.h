@@ -1,24 +1,21 @@
-/*
- * error.h 
- */
-
 #ifndef LA_ERROR_H
 #define LA_ERROR_H
 
-#define LOG_STDERR(err , line)            \
-  do {                                    \
-    const int log_error_code_ = (err);    \
-                                          \
-    fprintf(stderr,                       \
-            "[%s:%d @ %s] %s (%d): %s\n", \
-            __FILE__,                     \
-            (line),                       \
-            __func__,                     \
-            #err,                         \
-            log_error_code_,              \
-            strerror(log_error_code_));   \
-                                          \
-    errno = log_error_code_;              \
-  } while (0)
+typedef enum {
+  LA_SUCCESS = 0,
+  LA_INVALID_ARGUMENT = 1,
+  LA_OUT_OF_MEMORY = 2,
+  LA_NO_DATA = 3,
+  LA_OUT_OF_RANGE = 4,
+  LA_DOMAIN_ERROR = 5,
+  LA_NOT_IMPLEMENTED = 6
+} LaError;
 
-#endif /* ifndef LA_ERROR_H */
+/* Positive native code, zero for success, -1 if unavailable. */
+int la_to_errno(LaError error);
+const char *la_strerror(LaError error);
+
+/* Only assign errno for a mapped failure. */
+void la_set_errno(LaError error);
+
+#endif

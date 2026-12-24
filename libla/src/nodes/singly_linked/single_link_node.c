@@ -4,6 +4,8 @@
  * Singly linked node.
  */
 
+#include <la/error.h>
+#include <la/log.h>
 #include <la/single_link_node.h>
 
 struct SingleLinkNode {
@@ -16,7 +18,8 @@ init_node(Data* data)
 {
   if (data == NULL)
   {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return NULL;
   }
 
@@ -24,7 +27,8 @@ init_node(Data* data)
 
   if ((new = malloc(sizeof(SingleLinkNode))) == NULL)
   {
-    LOG_STDERR(ENOMEM, __LINE__ - 2);
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     return NULL;
   }
   new->val = data;
@@ -50,7 +54,8 @@ assign_val(SingleLinkNode* assign_to, Data* to_assign)
 {
   if (assign_to == NULL)
   {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return false;
   }
 
@@ -64,7 +69,8 @@ assign_next(SingleLinkNode* assign_to, SingleLinkNode* to_assign)
 {
   if (assign_to == NULL)
   {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return false;
   }
 
@@ -77,7 +83,8 @@ int
 destroy_node(SingleLinkNode* to_destroy)
 {
   if (to_destroy == NULL) {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
 
     return false;
   }
@@ -94,7 +101,8 @@ destroy_next(SingleLinkNode* current)
 {
   if (current == NULL)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 

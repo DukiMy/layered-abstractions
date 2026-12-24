@@ -2,6 +2,8 @@
  * stack.c 
  */
 
+#include <la/error.h>
+#include <la/log.h>
 #include <la/stack.h>
 
 struct Stack {
@@ -16,7 +18,8 @@ init_stack()
 
   if ((to_init = malloc(sizeof(Stack))) == NULL)
   {
-    LOG_STDERR(ENOMEM, __LINE__ - 2);
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     return NULL;
   }
 
@@ -31,13 +34,15 @@ push(Stack* to_push, SingleLinkNode* node)
 {
   if (to_push == NULL || node == NULL)
   {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return false;
   }
   // Abort for duplicate node-insertions.
   if (node == to_push->top)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 
@@ -53,7 +58,8 @@ pop(Stack* to_pop)
 {
   if (to_pop->size == 0)
   {
-    LOG_STDERR(ENODATA, __LINE__ - 2);
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return NULL;
   }
 

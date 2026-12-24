@@ -3,12 +3,12 @@
  */
 
 #include <la/error.h>
+#include <la/log.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <la/data.h>
 #include <stdio.h>
 #include <string.h>
-#include <errno.h>
 
 struct Data {
   void* val;
@@ -21,9 +21,10 @@ init_data(const void* abstr_p,
           size_t len,
           void (*display)(const void*))
 {
-  if (abstr_p == NULL || len == 0)
+  if (abstr_p == NULL || len == 0 || display == NULL)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
@@ -31,7 +32,8 @@ init_data(const void* abstr_p,
 
   if (data == NULL)
   {
-    LOG_STDERR(ENOMEM, __LINE__ - 2);
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     return NULL;
   }
 
@@ -40,14 +42,8 @@ init_data(const void* abstr_p,
   if (data->val == NULL)
   {
     free(data);
-    LOG_STDERR(ENOMEM, __LINE__ - 2);
-    return NULL;
-  }
-
-  if (display == NULL)
-  {
-    free(data);
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     return NULL;
   }
 
@@ -76,7 +72,8 @@ destroy_data(Data* data)
 {
   if (data == NULL)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 
@@ -91,7 +88,8 @@ display_int(const void* val)
 {
   if (val == NULL)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return;
   }
 
@@ -103,7 +101,8 @@ display_double(const void* val)
 {
   if (val == NULL)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return;
   }
 
@@ -115,7 +114,8 @@ display_string(const void* val)
 {
   if (val == NULL)
   {
-    LOG_STDERR(EINVAL, __LINE__ - 2);
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return;
   }
 
