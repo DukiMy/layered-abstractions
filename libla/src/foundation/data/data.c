@@ -38,10 +38,6 @@ init_data(const void* abstr_p,
     return NULL;
   }
 
-  memcpy(data->val, abstr_p, len);
-
-  data->len = len;
-
   if (display == NULL)
   {
     free(data);
@@ -49,12 +45,14 @@ init_data(const void* abstr_p,
     return NULL;
   }
 
+  memcpy(data->val, abstr_p, len);
+  data->len = len;
   data->display = display;
 
   return data;
 }
 
-intkk
+int
 display_data(const Data* data)
 {
   if (data == NULL || data->display == NULL)
