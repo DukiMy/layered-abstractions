@@ -27,12 +27,15 @@ void la_set_errno(LaError error)
 {
   const int code = la_to_errno(error);
   if (code > 0)
+  {
     errno = code;
+  }
 }
 
 const char *la_strerror(LaError error)
 {
-  switch (error) {
+  switch (error)
+  {
     case LA_SUCCESS: return "Success";
     case LA_INVALID_ARGUMENT: return "Invalid argument";
     case LA_OUT_OF_MEMORY: return "Memory allocation failed";
