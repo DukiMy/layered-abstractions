@@ -7,6 +7,8 @@
 #include <la/error.h>
 #include <la/log.h>
 #include <la/single_link_node.h>
+#include <la/data.h>
+#include <stdlib.h>
 
 struct SingleLinkNode {
   Data* val;
@@ -23,9 +25,8 @@ init_node(Data* data)
     return NULL;
   }
 
-  SingleLinkNode* new = NULL;
-
-  if ((new = malloc(sizeof(SingleLinkNode))) == NULL)
+  SingleLinkNode* new = malloc(sizeof(SingleLinkNode));
+  if (new == NULL)
   {
     la_set_errno(LA_OUT_OF_MEMORY);
     (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
@@ -89,7 +90,10 @@ destroy_node(SingleLinkNode* to_destroy)
     return false;
   }
 
-  destroy_data(to_destroy->val);
+  if (!destroy_data(to_destroy->val))
+  {
+    return false;
+  }
 
   free(to_destroy);
 
@@ -108,7 +112,11 @@ destroy_next(SingleLinkNode* current)
 
   SingleLinkNode* victim = current->next;
   current->next = victim->next;
-  destroy_node(victim);
+
+  if (!destroy_node(victim))
+  {
+    return false;
+  }
 
   return true;
 }

@@ -12,10 +12,13 @@ typedef enum {
 } LaError;
 
 /* Positive native code, zero for success, -1 if unavailable. */
-int la_to_errno(LaError error);
-const char *la_strerror(LaError error);
+int
+la_to_errno(LaError error);
+const char
+*la_strerror(LaError error);
 
 /* Only assign errno for a mapped failure. */
-void la_set_errno(LaError error);
+void
+la_set_errno(LaError error);
 
 #endif

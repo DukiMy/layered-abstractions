@@ -12,10 +12,7 @@
 #define SINGLE_LINK_NODE_H
 
 #include "data.h"
-#include "error.h"
-
 #include <stdbool.h>
-#include <stdlib.h>
 
 /**
  * A singly linked node at the size of two 
@@ -120,7 +117,7 @@ destroy_node(SingleLinkNode* to_destroy);
  * otherwise.
  */
 int
-destroy_next(SingleLinkNode* to_destroy_next);
+destroy_next(SingleLinkNode* current);
 
 #endif /* ifndef SINGLE_LINK_NODE_H */
 
