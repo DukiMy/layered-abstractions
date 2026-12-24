@@ -2,6 +2,7 @@
 -Iinclude
 -Wall
 -Wextra
+-Werror
 -Wpedantic
 -Wconversion
 -Wsign-conversion
@@ -9,5 +10,15 @@
 -Wformat=2
 -Wstrict-prototypes
 -Wmissing-prototypes
+-Wnull-dereference
 -Wundef
 -Wvla
+-Wcast-align
+-Wcast-qual
+-Wdouble-promotion
+-Wfloat-equal
+-Wswitch-enum
+-Wwrite-strings
+-Wpointer-arith
+-Wredundant-decls
+-Wmissing-variable-declarations

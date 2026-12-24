@@ -1,0 +1,16 @@
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - cert-*
+      - performance-*
+      - portability-*
+      - readability-braces-around-statements
+      - readability-redundant-control-flow
+      - misc-redundant-expression
+
+    FastCheckFilter: Loose
+
