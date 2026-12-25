@@ -50,7 +50,10 @@ enqueue(Queue* queue, SingleLinkNode* enqueued_node)
 
   if(!assign_next(queue->back, enqueued_node))
   {
-    return false;
+    // If fail -> queue->back is empty, signalling empty list.
+    // Init a new queue.
+    free(queue);
+    queue = init_queue(get_data(enqueued_node));
   }
 
   queue->back = enqueued_node;
@@ -67,22 +70,28 @@ dequeue(Queue* queue)
     return NULL;
   }
 
-  SingleLinkNode* dequeued_node = queue->front;
 
-  if (dequeued_node == NULL)
+  if (queue->front == NULL)
   {
     // Signals empty list.
     return NULL;
   }
 
+  SingleLinkNode* dequeued_node = queue->front;
+
   // If last -> front becomes null, and thus empty.
   queue->front = get_next(dequeued_node);
+  if (queue->front == NULL)
+  {
+    // Fixes the dangling backpointer.
+    queue->back = NULL;
+  }
 
   // returns stdbool, what should true and false signal?
   // False is only given if the first argument is NULL,
   // and that is aleready checked.
   // TODO: API needs redesign.
-  assert(assign_next(dequeued_node, NULL));
+  (void)assign_next(dequeued_node, NULL);
 
   return dequeued_node;
 }
@@ -93,6 +102,12 @@ peek(Queue* queue)
   if (queue == NULL)
   {
     // log EINVAL
+    return NULL;
+  }
+
+  if (queue->front == NULL)
+  {
+    // Log nodata
     return NULL;
   }
 
