@@ -10,9 +10,16 @@ struct Queue {
   SingleLinkNode* back;
 };
 
+/**
+ * +-------+------+    +------------+------------+
+ * | front | back | -> | front      | back       |
+ * | NULL  | NULL | -> | first_node | first_node |
+ * +-------+------+    +------------+------------+
+ */
 Queue*
 init_queue(Data* val)
 {
+  // Validate arg.
   if (val == NULL)
   {
     // log EINVAL
@@ -20,6 +27,7 @@ init_queue(Data* val)
   }
 
   Queue* new_queue = malloc(sizeof(Queue));
+  // Validate successfull memory allocation.
   if (new_queue == NULL)
   {
     // Log ENOMEM
@@ -27,8 +35,11 @@ init_queue(Data* val)
   }
 
   SingleLinkNode* first_node = init_node(val);
+  // Validate successfull node initialization.
   if (first_node == NULL)
   {
+    // destroy the queue.
+    free(new_queue); // TODO: Replace with destroy function.
     return NULL;
   }
   
@@ -97,7 +108,7 @@ dequeue(Queue* queue)
 }
 
 Data*
-peek(Queue* queue)
+queue_peek(Queue* queue)
 {
   if (queue == NULL)
   {

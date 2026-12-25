@@ -16,7 +16,7 @@ SingleLinkNode*
 dequeue(Queue* queue);
 
 Data*
-peek(Queue* queue);
+queue_peek(Queue* queue);
 
 #endif /* ifndef QUEUE_H */
 

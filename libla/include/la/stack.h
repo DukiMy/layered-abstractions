@@ -81,7 +81,7 @@ pop(Stack* to_pop);
  * satisfactory for my standards.
  */
 Data*
-peek(Stack* to_peek);
+stack_peek(Stack* to_peek);
 
 /**
  * The Stack pointer must be initiated by the fu-
