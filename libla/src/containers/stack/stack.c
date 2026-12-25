@@ -88,7 +88,7 @@ pop(Stack* to_pop)
 }
 
 Data*
-peek(Stack* to_peek)
+stack_peek(Stack* to_peek)
 {
   if (to_peek->size == 0)
   {
