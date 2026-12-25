@@ -1,0 +1,100 @@
+#include <la/data.h>
+#include <la/queue.h>
+#include <la/single_link_node.h>
+#include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+struct Queue {
+  SingleLinkNode* front;
+  SingleLinkNode* back;
+};
+
+Queue*
+init_queue(Data* val)
+{
+  if (val == NULL)
+  {
+    // log EINVAL
+    return NULL;
+  }
+
+  Queue* new_queue = malloc(sizeof(Queue));
+  if (new_queue == NULL)
+  {
+    // Log ENOMEM
+    return NULL;
+  }
+
+  SingleLinkNode* first_node = init_node(val);
+  if (first_node == NULL)
+  {
+    return NULL;
+  }
+  
+  new_queue->front = first_node;
+  new_queue->back = first_node;
+
+  return new_queue;
+}
+
+int
+enqueue(Queue* queue, SingleLinkNode* enqueued_node)
+{
+  // Separate the parameter checks.
+  if (queue == NULL || enqueued_node == NULL)
+  {
+    // Log EINVAL.
+    return false;
+  }
+
+  if(!assign_next(queue->back, enqueued_node))
+  {
+    return false;
+  }
+
+  queue->back = enqueued_node;
+
+  return true;
+}
+
+SingleLinkNode*
+dequeue(Queue* queue)
+{
+  if (queue == NULL)
+  {
+    // Log EINVAL
+    return NULL;
+  }
+
+  SingleLinkNode* dequeued_node = queue->front;
+
+  if (dequeued_node == NULL)
+  {
+    // Signals empty list.
+    return NULL;
+  }
+
+  // If last -> front becomes null, and thus empty.
+  queue->front = get_next(dequeued_node);
+
+  // returns stdbool, what should true and false signal?
+  // False is only given if the first argument is NULL,
+  // and that is aleready checked.
+  // TODO: API needs redesign.
+  assert(assign_next(dequeued_node, NULL));
+
+  return dequeued_node;
+}
+
+Data*
+peek(Queue* queue)
+{
+  if (queue == NULL)
+  {
+    // log EINVAL
+    return NULL;
+  }
+
+  return get_data(queue->front);
+}
