@@ -83,7 +83,7 @@ a_dequeue(QueueHead* arr)
   return temp;
 }
 Data*
-a_queue_peek(QueueHead* arr)
+a_queue_peek(const QueueHead* arr)
 {
   return arr->base[arr->front];
 }
@@ -91,12 +91,19 @@ a_queue_peek(QueueHead* arr)
 int
 destroy_a_queue(QueueHead* victim)
 {
-  Data* temp;
-  while ((temp = a_dequeue(victim)) == NULL)
+  if (victim == NULL)
   {
-    free(temp);
+    return false;
   }
 
+  Data* temp;
+
+  while((temp = a_dequeue(victim)) != NULL)
+  {
+    (void)destroy_data(temp);
+  }
+
+  free(*victim->base);
   free(victim);
 
   return true;

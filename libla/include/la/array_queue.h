@@ -15,7 +15,7 @@ Data*
 a_dequeue(QueueHead* arr);
 
 Data*
-a_queue_peek(QueueHead* arr);
+a_queue_peek(const QueueHead* arr);
 
 int
 destroy_a_queue(QueueHead* victim);
