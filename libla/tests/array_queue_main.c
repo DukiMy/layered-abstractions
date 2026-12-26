@@ -15,7 +15,7 @@ main(int argc, char** argv)
   const double dbl0 = 0.5;
   const int num0 = 1;
 
-  QueueHead* arr = init_array_queue(4);
+  QueueHead* arr = init_array_queue(6);
 
   a_enqueue(arr, init_data(str0, strlen(str0) + 1, display_string));
   a_enqueue(arr, init_data(str1, strlen(str1) + 1, display_string));
@@ -24,18 +24,24 @@ main(int argc, char** argv)
   a_enqueue(arr, init_data(&dbl0, sizeof(dbl0), display_double));
   a_enqueue(arr, init_data(&num0, sizeof(num0), display_int));
 
-  display_data(a_dequeue(arr));
-  display_data(a_dequeue(arr));
-  display_data(a_dequeue(arr));
-  display_data(a_dequeue(arr));
-  display_data(a_dequeue(arr));
-  display_data(a_dequeue(arr));
+  Data* item;
+
+  while ((item = a_dequeue(arr)) != NULL)
+  {
+    display_data(item);
+    (void)destroy_data(item);
+  }
 
   a_enqueue(arr, init_data(str0, strlen(str0) + 1, display_string));
   a_enqueue(arr, init_data(str1, strlen(str1) + 1, display_string));
 
-  display_data(a_dequeue(arr));
-  display_data(a_dequeue(arr));
+  while ((item = a_dequeue(arr)) != NULL)
+  {
+    display_data(item);
+    (void)destroy_data(item);
+  }
 
   display_data(a_dequeue(arr));
+
+  destroy_a_queue(arr);
 }
