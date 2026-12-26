@@ -18,9 +18,10 @@ main(int argc, char** argv)
   const char* arr[] = {"hello", "two", "three", "four"};
 
   for (size_t i = 0; i < 4; i++) {
-    enqueue(queue, init_node(init_data(arr[i], sizeof(arr[i]), display_string)));
+    enqueue(queue, init_node(init_data(arr[i], strlen(arr[i]) + 1, display_string)));
   }
 
+  display_data(get_data(dequeue(queue)));
   display_data(get_data(dequeue(queue)));
   display_data(get_data(dequeue(queue)));
   display_data(get_data(dequeue(queue)));
