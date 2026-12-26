@@ -18,5 +18,8 @@ dequeue(Queue* queue);
 Data*
 queue_peek(Queue* queue);
 
+int
+destroy_queue(Queue* queue);
+
 #endif /* ifndef QUEUE_H */
 

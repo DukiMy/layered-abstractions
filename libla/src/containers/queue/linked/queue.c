@@ -59,13 +59,26 @@ enqueue(Queue* queue, SingleLinkNode* enqueued_node)
     return false;
   }
 
-  if(!assign_next(queue->back, enqueued_node))
+  if (get_next(enqueued_node) != NULL)
   {
-    // If fail -> queue->back is empty, signalling empty list.
-    // Init a new queue.
-    free(queue);
-    queue = init_queue(get_data(enqueued_node));
+    // log error signifying illegal assignment of node which is not decoupled.
+    return false;
   }
+
+  if (queue_peek(queue) != NULL)
+  {
+    // Log error for malformed queue.
+    // TODO: Discard the queue safely.
+    //       May need API redesign because the caller has a pointer to freed memory.
+    return false;
+  }
+
+  if (queue->back == enqueued_node || queue->front == enqueued_node)
+  {
+    return false;
+  }
+
+  (void)assign_next(queue->back, enqueued_node);
 
   queue->back = enqueued_node;
 
@@ -92,8 +105,7 @@ dequeue(Queue* queue)
 
   // If last -> front becomes null, and thus empty.
   queue->front = get_next(dequeued_node);
-  if (queue->front == NULL)
-  {
+  if (queue->front == NULL) {
     // Fixes the dangling backpointer.
     queue->back = NULL;
   }
@@ -123,4 +135,20 @@ queue_peek(Queue* queue)
   }
 
   return get_data(queue->front);
+}
+
+int
+destroy_queue(Queue* queue)
+{
+  SingleLinkNode* victim_node = queue->front;
+  while (victim_node != NULL)
+  {
+    SingleLinkNode* temp = get_next(victim_node);
+    (void)destroy_node(victim_node);
+    victim_node = temp;
+  }
+
+  free(queue);
+
+  return true;
 }
