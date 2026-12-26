@@ -65,14 +65,6 @@ enqueue(Queue* queue, SingleLinkNode* enqueued_node)
     return false;
   }
 
-  if (queue_peek(queue) != NULL)
-  {
-    // Log error for malformed queue.
-    // TODO: Discard the queue safely.
-    //       May need API redesign because the caller has a pointer to freed memory.
-    return false;
-  }
-
   if (queue->back == enqueued_node || queue->front == enqueued_node)
   {
     return false;
