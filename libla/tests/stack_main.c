@@ -2,9 +2,12 @@
  * main.c 
  */
 
+#include <la/data.h>
+#include <la/single_link_node.h>
+#include <la/stack.h>
 #include <stdio.h>
 #include <string.h>
-#include <la/stack.h>
+
 
 int
 main(int argc, char *argv[])
@@ -18,7 +21,7 @@ main(int argc, char *argv[])
   int i;
   for (i = 1; i < argc; i++)
   {
-    push(
+    (void)push(
       test_stack,
       init_node(
         init_data(
@@ -28,7 +31,7 @@ main(int argc, char *argv[])
         )
       )
     );
-    push(
+    (void)push(
       test_stack,
       init_node(
         init_data(
@@ -39,7 +42,7 @@ main(int argc, char *argv[])
       )
     );
     double dbl = (double)i/2;
-    push(
+    (void)push(
       test_stack,
       init_node(
         init_data(
@@ -49,7 +52,6 @@ main(int argc, char *argv[])
         )
       )
     );
-
   }
 
   /*
@@ -61,10 +63,10 @@ main(int argc, char *argv[])
    */
   while (get_size(test_stack) > 0)
   {
-    display_data(peek(test_stack));
-    destroy_node(pop(test_stack));
+    display_data(stack_peek(test_stack));
+    (void)destroy_node(pop(test_stack));
   }
-  destroy_stack(test_stack);
+  (void)destroy_stack(test_stack);
 
   return 0;
 }
