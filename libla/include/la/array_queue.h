@@ -9,13 +9,13 @@ QueueHead*
 init_array_queue(size_t size);
 
 int
-a_enqueue(QueueHead* head, Data* data);
+a_enqueue(QueueHead* arr, Data* data);
 
 Data*
-a_dequeue(QueueHead* head);
+a_dequeue(QueueHead* arr);
 
 Data*
-a_queue_peel(QueueHead* head);
+a_queue_peek(QueueHead* arr);
 
 int
 destroy_a_queue(QueueHead* victim);

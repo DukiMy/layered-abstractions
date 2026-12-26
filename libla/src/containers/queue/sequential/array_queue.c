@@ -1,21 +1,46 @@
 #include <la/array_queue.h>
 #include <la/data.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <stdint.h>
 
 struct QueueHead {
-  Data** front;
-  Data** back;
-  size_t size;
+    Data** base;
+    size_t front;
+    size_t capacity;
+    size_t count;
 };
 
 QueueHead*
 init_array_queue(size_t size)
 {
-  QueueHead* arr = malloc(sizeof(QueueHead));
+  if (size == 0 || size > SIZE_MAX / sizeof(Data*))
+  {
+    // log EINVAL
+    return NULL;
+  }
 
-  arr->size = size;
-  arr->front = (Data**)malloc(sizeof(Data*) * size);
-  arr->back = arr->front;
+  QueueHead* arr = malloc(sizeof(*arr));
+  if (arr == NULL)
+  {
+    // log ENOMEM
+    free(arr);
+    return NULL;
+  }
+
+  arr->base = (Data**)malloc(sizeof(Data*) * size);
+  arr->count = 0;
+
+  if (arr->base == NULL)
+  {
+    // log enomem
+    free(*arr->base);
+    return NULL;
+  }
+
+  arr->front = 0;
+  arr->capacity = size;
+  arr->count = 0;
 
   return arr;
 }
@@ -23,34 +48,66 @@ init_array_queue(size_t size)
 int
 a_enqueue(QueueHead* arr, Data* data)
 {
-   arr->back += sizeof(Data*);
+  if (arr == NULL || data == NULL)
+  {
+    return false;
+  }
+
+  if (arr->count == arr->capacity)
+  {
+    return false;
+  }
+
+  size_t back = (arr->front + arr->count) % arr->capacity;
+
+  arr->base[back] = data;
+  arr->count++;
+
+  return true;
 }
 
-// Data*
-// a_dequeue(QueueHead* head);
-//
-// Data*
-// a_queue_peel(QueueHead* head);
-//
-// int
-// destroy_a_queue(QueueHead* victim);
+Data*
+a_dequeue(QueueHead* arr)
+{
+  if (arr == NULL || arr->count == 0)
+  {
+    return NULL;
+  }
+
+  Data* temp = arr->base[arr->front];
+  arr->base[arr->front] = NULL;
+  arr->front = (arr->front +1) % arr->capacity;
+
+  arr->count--;
+
+  return temp;
+}
+Data*
+a_queue_peek(QueueHead* arr)
+{
+  return arr->base[arr->front];
+}
+
+int
+destroy_a_queue(QueueHead* victim)
+{
+  Data* temp;
+  while ((temp = a_dequeue(victim)) == NULL)
+  {
+    free(temp);
+  }
+
+  free(victim);
+
+  return true;
+}
 
 /*
-
-   F                             B
+   B
+   F                              
 ┌────┬────┬────┬────┬────┬────┬────┐
 │    │    │    │    │    │    │    │
 └────┴────┴────┴────┴────┴────┴────┘
 ├┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┤
-
-
-
-
-
-
-
-
-
-
 
  */
