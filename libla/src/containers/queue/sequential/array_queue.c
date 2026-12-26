@@ -33,7 +33,7 @@ init_array_queue(size_t size)
   if (arr->base == NULL)
   {
     // log enomem
-    free((void*)arr->base);
+    free(arr);
     return NULL;
   }
 
