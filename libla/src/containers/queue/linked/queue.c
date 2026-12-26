@@ -70,7 +70,14 @@ enqueue(Queue* queue, SingleLinkNode* enqueued_node)
     return false;
   }
 
-  (void)assign_next(queue->back, enqueued_node);
+  if (queue->back == NULL)
+  {
+    queue->front = enqueued_node;
+  }
+  else if (!assign_next(queue->back, enqueued_node))
+  {
+    return false;
+  }
 
   queue->back = enqueued_node;
 
