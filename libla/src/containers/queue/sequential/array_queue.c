@@ -29,12 +29,11 @@ init_array_queue(size_t size)
   }
 
   arr->base = (Data**)malloc(sizeof(Data*) * size);
-  arr->count = 0;
 
   if (arr->base == NULL)
   {
     // log enomem
-    free(*arr->base);
+    free((void*)arr->base);
     return NULL;
   }
 
@@ -85,6 +84,11 @@ a_dequeue(QueueHead* arr)
 Data*
 a_queue_peek(const QueueHead* arr)
 {
+  if (arr == NULL || arr->count == 0)
+  {
+    return NULL;
+  }
+
   return arr->base[arr->front];
 }
 
@@ -103,7 +107,7 @@ destroy_a_queue(QueueHead* victim)
     (void)destroy_data(temp);
   }
 
-  free(*victim->base);
+  free((void*)victim->base);
   free(victim);
 
   return true;

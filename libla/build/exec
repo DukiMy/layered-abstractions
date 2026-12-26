@@ -37,8 +37,8 @@ build_program() {
     -g3 \
     -std=c99 \
     -I"$ROOT_DIR/include" \
-    "$TEST_DIR/queue_main.c" \
-    "$SRC_DIR/containers/queue/linked/queue.c" \
+    "$TEST_DIR/array_queue_main.c" \
+    "$SRC_DIR/containers/queue/sequential/array_queue.c" \
     "$SRC_DIR/nodes/singly_linked/single_link_node.c" \
     "$SRC_DIR/foundation/error/error.c" \
     "$SRC_DIR/foundation/log/log.c" \
