@@ -1,36 +1,11 @@
 /*
  * data.c
- *
- * The data object is owned by the instantiator.
- *
- * +---------------+
- * |      dp*      | <- head
- * +-----+---------+
- * | len | display |
- * +-----+---------+
- *
- * The object needs to be extended at some point.
- * There needs to be a way to compare, clone and
- * destroy each of the concrete datatypes.
- *
- * Suggested structure.
- * +---------------+
- * |      dp*      | <- head, init at instantiator.
- * +-----+---------+ -+
- * | len | display |  |
- * +-----+---------+  |
- * |    compare    |  }--> Needs to be set by the instantiator.
- * +---------------+  |
- * |    destroy    |  |
- * +---------------+  |
- * |     clone     |  |
- * +---------------+ -+
  */
-
 #ifndef LA_DATA_H
 #define LA_DATA_H
 
 #include <stdlib.h>
+#include <la/data_ops.h>
 
 typedef struct Data Data;
 
@@ -56,23 +31,19 @@ init_data(const void* abstr_p,
           size_t len,
           void (*display)(const void*));
 
-/**
- * Improper initialization will result in 
- * 1 being returned (a false stdbool).
- *
- * Displays the data on the terminal
- */
 int
-display_data(const Data* data);
+display_data(const Data* value);
 
-/**
- * Improper initialization will result in 
- * 1 being returns (a false stdbool).
- *
- * Compares two units of data.
- */
-void*
-compare_data(const Data* lhs, const Data* rhs);
+int
+compare_data(const Data* lhs,
+             const Data* rhs,
+             const DataOps* ops,
+             int* order);
+
+const Data*
+max_data(const Data* lhs,
+         const Data* rhs,
+         const DataOps* ops);
 
 /**
  * Allthough a NULL pointer can be sent to 
@@ -82,47 +53,5 @@ compare_data(const Data* lhs, const Data* rhs);
  */
 int
 destroy_data(Data* data);
-
-/**
- * Checks for invalid argument.
- * If argument is invalid, the function
- * will halt its operation prematurely 
- * and an error will be logged with errno
- * EINVAL.
- *
- * Displays an int to the terminal.
- */
-void
-display_int(const void* val);
-
-/**
- * Checks for invalid argument.
- * If argument is invalid, the function
- * will halt its operation prematurely 
- * and an error will be logged with errno
- * EINVAL.
- *
- * Displays a double to the terminal.
- */
-void
-display_double(const void* val);
-
-/**
- * Checks for invalid argument.
- * If argument is invalid, the function
- * will halt its operation prematurely 
- * and an error will be logged with errno
- * EINVAL.
- *
- * Displays a string to the terminal.
- */
-void
-display_string(const void* val);
-
-/**
- * 
- */
-int
-compare_int(const void* rhs, const void* lhs);
 
 #endif /* ifndef LA_DATA_H */

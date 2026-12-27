@@ -3,6 +3,7 @@
  */
 
 #include <la/data.h>
+#include <la/data_ops.h>
 #include <la/error.h>
 #include <la/log.h>
 
@@ -14,8 +15,6 @@
 struct Data {
   void* val;
   size_t len;
-  void (*display)(const void*);
-  void* (*compare)(const void*, const void*);
 };
 
 Data*
@@ -51,39 +50,23 @@ init_data(const void* abstr_p,
 
   memcpy(data->val, abstr_p, len);
   data->len = len;
-  data->display = display;
 
   return data;
 }
 
 int
-display_data(const Data* data)
-{
-  if (data == NULL || data->display == NULL)
-  {
-    la_set_errno(LA_INVALID_ARGUMENT);
-    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
-    return false;
-  }
+display_data(const Data* value);
 
-  data->display(data->val);
+int
+compare_data(const Data* lhs,
+             const Data* rhs,
+             const DataOps* ops,
+             int* order);
 
-  return true;
-}
-
-void*
-compare_data(const Data* lhs, const Data* rhs)
-{
-  if ((lhs == NULL || lhs->compare == NULL) || 
-      (rhs == NULL || rhs->compare == NULL))
-  {
-    la_set_errno(LA_INVALID_ARGUMENT);
-    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
-    return NULL;
-  }
-
-  return lhs->compare(lhs->val, rhs->val);
-}
+const Data*
+max_data(const Data* lhs,
+         const Data* rhs,
+         const DataOps* ops);
 
 int
 destroy_data(Data* data)
@@ -99,53 +82,5 @@ destroy_data(Data* data)
   free(data);
 
   return true;
-}
-
-void
-display_int(const void* val)
-{
-  if (val == NULL)
-  {
-    la_set_errno(LA_INVALID_ARGUMENT);
-    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
-    return;
-  }
-
-  printf("%d\n", *(const int*)val);
-}
-
-void
-display_double(const void* val)
-{
-  if (val == NULL)
-  {
-    la_set_errno(LA_INVALID_ARGUMENT);
-    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
-    return;
-  }
-
-  printf("%f\n", *(const double*)val);
-}
-
-void
-display_string(const void* val)
-{
-  if (val == NULL)
-  {
-    la_set_errno(LA_INVALID_ARGUMENT);
-    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
-    return;
-  }
-
-  printf("%s\n", (const char*)val);
-}
-
-int
-compare_int(const void* rhs, const void* lhs)
-{
-  const int a = *(const int*)lhs;
-  const int b = *(const int*)rhs;
-
-  return (a > b) - (a < b);
 }
 
