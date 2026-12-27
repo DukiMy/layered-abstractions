@@ -66,6 +66,15 @@ int
 display_data(const Data* data);
 
 /**
+ * Improper initialization will result in 
+ * 1 being returns (a false stdbool).
+ *
+ * Compares two units of data.
+ */
+void*
+compare_data(const Data* lhs, const Data* rhs);
+
+/**
  * Allthough a NULL pointer can be sent to 
  * 'free()', this will return a false 
  * boolean and an error will be logged with
@@ -109,5 +118,11 @@ display_double(const void* val);
  */
 void
 display_string(const void* val);
+
+/**
+ * 
+ */
+int
+compare_int(const void* rhs, const void* lhs);
 
 #endif /* ifndef LA_DATA_H */

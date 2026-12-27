@@ -15,6 +15,7 @@ struct Data {
   void* val;
   size_t len;
   void (*display)(const void*);
+  void* (*compare)(const void*, const void*);
 };
 
 Data*
@@ -60,12 +61,28 @@ display_data(const Data* data)
 {
   if (data == NULL || data->display == NULL)
   {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 
   data->display(data->val);
 
   return true;
+}
+
+void*
+compare_data(const Data* lhs, const Data* rhs)
+{
+  if ((lhs == NULL || lhs->compare == NULL) || 
+      (rhs == NULL || rhs->compare == NULL))
+  {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
+    return NULL;
+  }
+
+  return lhs->compare(lhs->val, rhs->val);
 }
 
 int
@@ -121,5 +138,14 @@ display_string(const void* val)
   }
 
   printf("%s\n", (const char*)val);
+}
+
+int
+compare_int(const void* rhs, const void* lhs)
+{
+  const int a = *(const int*)lhs;
+  const int b = *(const int*)rhs;
+
+  return (a > b) - (a < b);
 }
 
