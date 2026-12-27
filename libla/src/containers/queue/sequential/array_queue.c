@@ -79,8 +79,8 @@ a_dequeue(QueueHead* arr)
 {
   if (arr == NULL || arr->count == 0)
   {
-    la_set_errno(LA_INVALID_ARGUMENT);
-    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
+    // la_set_errno(LA_INVALID_ARGUMENT);
+    // (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
