@@ -19,10 +19,9 @@ struct Data {
 
 Data*
 init_data(const void* abstr_p,
-          size_t len,
-          void (*display)(const void*))
+          size_t len)
 {
-  if (abstr_p == NULL || len == 0 || display == NULL)
+  if (abstr_p == NULL || len == 0)
   {
     la_set_errno(LA_INVALID_ARGUMENT);
     (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);

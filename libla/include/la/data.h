@@ -28,8 +28,7 @@ typedef struct Data Data;
  */
 Data*
 init_data(const void* abstr_p,
-          size_t len,
-          void (*display)(const void*));
+          size_t len);
 
 int
 display_data(const Data* value);
