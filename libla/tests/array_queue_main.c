@@ -41,6 +41,7 @@ main(int argc, char** argv)
     (void)destroy_data(item);
   }
 
+  // Logs an invalid argyment when trying to display an empty queue.
   display_data(a_dequeue(arr));
 
   destroy_a_queue(arr);
