@@ -45,8 +45,8 @@ display_int(const void* value)
 int
 compare_dbl(const void* lhs, const void* rhs)
 {
-  const double a = *(const int*)lhs;
-  const double b = *(const int*)rhs;
+  const double a = *(const double*)lhs;
+  const double b = *(const double*)rhs;
 
   return (a > b) - (a < b);
 }
