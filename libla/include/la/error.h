@@ -8,7 +8,8 @@ typedef enum {
   LA_NO_DATA = 3,
   LA_OUT_OF_RANGE = 4,
   LA_DOMAIN_ERROR = 5,
-  LA_NOT_IMPLEMENTED = 6
+  LA_CANCELED = 6,
+  LA_NOT_IMPLEMENTED = 7
 } LaError;
 
 /* Positive native code, zero for success, -1 if unavailable. */

@@ -1,6 +1,9 @@
 #include <la/data.h>
+#include <la/error.h>
+#include <la/log.h>
 #include <la/queue.h>
 #include <la/single_link_node.h>
+
 #include <assert.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -22,7 +25,8 @@ init_queue(Data* val)
   // Validate arg.
   if (val == NULL)
   {
-    // log EINVAL
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
@@ -30,16 +34,15 @@ init_queue(Data* val)
   // Validate successfull memory allocation.
   if (new_queue == NULL)
   {
-    // Log ENOMEM
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     return NULL;
   }
 
   SingleLinkNode* first_node = init_node(val);
-  // Validate successfull node initialization.
   if (first_node == NULL)
   {
-    // destroy the queue.
-    free(new_queue); // TODO: Replace with destroy function.
+    destroy_queue(new_queue);
     return NULL;
   }
   
@@ -52,33 +55,46 @@ init_queue(Data* val)
 int
 enqueue(Queue* queue, SingleLinkNode* enqueued_node)
 {
-  // Separate the parameter checks.
   if (queue == NULL || enqueued_node == NULL)
   {
-    // Log EINVAL.
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 
+  /* Stops the enqueueing of nodes that are not decoupled.
+     Good for catching nodes that are already enqueued. */
   if (get_next(enqueued_node) != NULL)
   {
-    // log error signifying illegal assignment of node which is not decoupled.
+    la_set_errno(LA_CANCELED);
+    (void)LA_LOG_STDERR(LA_CANCELED);
     return false;
   }
 
+  /* Explicitly forbidding the enqeueuing of an alreade enqueued node. */
   if (queue->back == enqueued_node || queue->front == enqueued_node)
   {
+    la_set_errno(LA_CANCELED);
+    (void)LA_LOG_STDERR(LA_CANCELED);
     return false;
   }
 
+  /* If the queue is empty... */
   if (queue->back == NULL)
   {
+    /* Enqueue at the front, and theres nothing to add to next.*/
     queue->front = enqueued_node;
   }
+  /* Assign the node to tha next of back, and check success. */
   else if (!assign_next(queue->back, enqueued_node))
   {
+    /* Can not assign next of back -> Abort the operation. */
+    la_set_errno(LA_CANCELED);
+    (void)LA_LOG_STDERR(LA_CANCELED);
     return false;
   }
 
+  /* And finally set the node to the back of the queue. */
   queue->back = enqueued_node;
 
   return true;
@@ -89,14 +105,17 @@ dequeue(Queue* queue)
 {
   if (queue == NULL)
   {
-    // Log EINVAL
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
 
+  /* Impossible to dequeue an empty list. */
   if (queue->front == NULL)
   {
-    // Signals empty list.
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return NULL;
   }
 
@@ -111,7 +130,7 @@ dequeue(Queue* queue)
 
   // returns stdbool, what should true and false signal?
   // False is only given if the first argument is NULL,
-  // and that is aleready checked.
+  // and that is already checked.
   // TODO: API needs redesign.
   (void)assign_next(dequeued_node, NULL);
 
@@ -123,13 +142,15 @@ queue_peek(Queue* queue)
 {
   if (queue == NULL)
   {
-    // log EINVAL
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
   if (queue->front == NULL)
   {
-    // Log nodata
+    la_set_errno(LA_NO_DATA);
+    (void)LA_LOG_STDERR(LA_NO_DATA);
     return NULL;
   }
 

@@ -1,3 +1,5 @@
+#include "la/error.h"
+#include "la/log.h"
 #include <la/array_queue.h>
 #include <la/data.h>
 #include <stdlib.h>
@@ -16,23 +18,25 @@ init_array_queue(size_t size)
 {
   if (size == 0 || size > SIZE_MAX / sizeof(Data*))
   {
-    // log EINVAL
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
   QueueHead* arr = malloc(sizeof(*arr));
   if (arr == NULL)
   {
-    // log ENOMEM
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     free(arr);
     return NULL;
   }
 
   arr->base = (Data**)malloc(sizeof(Data*) * size);
-
   if (arr->base == NULL)
   {
-    // log enomem
+    la_set_errno(LA_OUT_OF_MEMORY);
+    (void)LA_LOG_STDERR(LA_OUT_OF_MEMORY);
     free(arr);
     return NULL;
   }
@@ -49,11 +53,16 @@ a_enqueue(QueueHead* arr, Data* data)
 {
   if (arr == NULL || data == NULL)
   {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 
+  /* Signals full queue */
   if (arr->count == arr->capacity)
   {
+    la_set_errno(LA_CANCELED);
+    (void)LA_LOG_STDERR(LA_CANCELED);
     return false;
   }
 
@@ -70,6 +79,8 @@ a_dequeue(QueueHead* arr)
 {
   if (arr == NULL || arr->count == 0)
   {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
@@ -86,6 +97,8 @@ a_queue_peek(const QueueHead* arr)
 {
   if (arr == NULL || arr->count == 0)
   {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return NULL;
   }
 
@@ -97,6 +110,8 @@ destroy_a_queue(QueueHead* victim)
 {
   if (victim == NULL)
   {
+    la_set_errno(LA_INVALID_ARGUMENT);
+    (void)LA_LOG_STDERR(LA_INVALID_ARGUMENT);
     return false;
   }
 
@@ -113,12 +128,3 @@ destroy_a_queue(QueueHead* victim)
   return true;
 }
 
-/*
-   B
-   F                              
-┌────┬────┬────┬────┬────┬────┬────┐
-│    │    │    │    │    │    │    │
-└────┴────┴────┴────┴────┴────┴────┘
-├┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┼┴┴┴┴┤
-
- */

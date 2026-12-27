@@ -16,6 +16,9 @@ int la_to_errno(LaError error)
 #ifdef ENODATA
     case LA_NO_DATA: return ENODATA;
 #endif
+#ifdef ECANCELED 
+    case LA_CANCELED: return ECANCELED;
+#endif
 #ifdef ENOSYS
     case LA_NOT_IMPLEMENTED: return ENOSYS;
 #endif
@@ -42,6 +45,7 @@ const char *la_strerror(LaError error)
     case LA_NO_DATA: return "No data available";
     case LA_OUT_OF_RANGE: return "Value out of range";
     case LA_DOMAIN_ERROR: return "Domain error";
+    case LA_CANCELED: return "Operation canceled";
     case LA_NOT_IMPLEMENTED: return "Not implemented";
     default: return "Unknown libla error";
   }

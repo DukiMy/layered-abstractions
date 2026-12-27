@@ -2,12 +2,13 @@
  * data.c
  */
 
+#include <la/data.h>
 #include <la/error.h>
 #include <la/log.h>
+
 #include <stdbool.h>
-#include <stdlib.h>
-#include <la/data.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 struct Data {
