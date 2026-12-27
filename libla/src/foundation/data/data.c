@@ -54,20 +54,6 @@ init_data(const void* abstr_p,
 }
 
 int
-display_data(const Data* value);
-
-int
-compare_data(const Data* lhs,
-             const Data* rhs,
-             const DataOps* ops,
-             int* order);
-
-const Data*
-max_data(const Data* lhs,
-         const Data* rhs,
-         const DataOps* ops);
-
-int
 destroy_data(Data* data)
 {
   if (data == NULL)

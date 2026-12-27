@@ -2,6 +2,7 @@
  * data_ops.c
  */
 #include <la/data_ops.h>
+#include <la/data.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -10,7 +11,7 @@ const DataOps LA_INT_OPS = {
   .display = display_int
 };
 
-const DataOps LA_DOUBL_OPS = {
+const DataOps LA_DOUBLE_OPS = {
   .compare = compare_dbl,
   .display = display_dbl
 };
@@ -58,7 +59,7 @@ display_dbl(const void* value)
 }
 
 /**
- * Usage: 'return compare_strlen(&a, &b) >= 0 ? a : b;'
+ * Usage: 'return compare_strlen(a, b) >= 0 ? a : b;'
  */
 int
 compare_strlen(const void* lhs, const void* rhs)
@@ -74,3 +75,19 @@ display_str(const void* value)
 {
   printf("%s", (const char*)value);
 }
+
+int
+display_data(const Data* value,
+             const DataOps* ops);
+
+int
+compare_data(const Data* lhs,
+             const Data* rhs,
+             const DataOps* ops,
+             int* order);
+
+const Data*
+max_data(const Data* lhs,
+         const Data* rhs,
+         const DataOps* ops);
+

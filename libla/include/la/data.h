@@ -5,7 +5,6 @@
 #define LA_DATA_H
 
 #include <stdlib.h>
-#include <la/data_ops.h>
 
 typedef struct Data Data;
 
@@ -29,20 +28,6 @@ typedef struct Data Data;
 Data*
 init_data(const void* abstr_p,
           size_t len);
-
-int
-display_data(const Data* value);
-
-int
-compare_data(const Data* lhs,
-             const Data* rhs,
-             const DataOps* ops,
-             int* order);
-
-const Data*
-max_data(const Data* lhs,
-         const Data* rhs,
-         const DataOps* ops);
 
 /**
  * Allthough a NULL pointer can be sent to 
