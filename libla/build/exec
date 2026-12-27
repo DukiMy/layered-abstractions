@@ -43,6 +43,7 @@ build_program() {
     "$SRC_DIR/foundation/error/error.c" \
     "$SRC_DIR/foundation/log/log.c" \
     "$SRC_DIR/foundation/data/data.c" \
+    "$SRC_DIR/foundation/data/data_ops.c" \
     -o "$PROGRAM"
 }
 
