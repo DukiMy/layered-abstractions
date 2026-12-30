@@ -6,7 +6,10 @@
 
 #include <stdlib.h>
 
-typedef struct Data Data;
+typedef struct Data {
+  void* val;
+  size_t len;
+} Data;
 
 /**
  * Whoever initialized this object, also owns it.

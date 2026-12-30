@@ -12,11 +12,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-struct Data {
-  void* val;
-  size_t len;
-};
-
 Data*
 init_data(const void* abstr_p,
           size_t len)
@@ -68,4 +63,9 @@ destroy_data(Data* data)
 
   return true;
 }
+
+const Data*
+max_data(const Data* lhs,
+         const Data* rhs,
+         const DataOps* ops);
 

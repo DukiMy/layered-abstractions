@@ -12,7 +12,7 @@ typedef int (*CompareFn)(
   const void* rhs
 );
 
-typedef void (*DisplayFn)(
+typedef int (*DisplayFn)(
   const void* value
 );
 
@@ -22,25 +22,7 @@ typedef struct DataOps {
 } DataOps;
 
 int
-compare_int(const void* lhs, const void* rhs);
-
-void
-display_int(const void* value);
-
-int
-compare_dbl(const void* lhs, const void* rhs);
-
-void
-display_dbl(const void* value);
-
-int
-compare_strlen(const void* lhs, const void* rhs);
-
-void
-display_str(const void* value);
-
-int
-display_data(const Data* value,
+display_data(const Data* data,
              const DataOps* ops);
 
 int
@@ -54,6 +36,11 @@ max_data(const Data* lhs,
          const Data* rhs,
          const DataOps* ops);
 
+
+const Data*
+max_data(const Data* lhs,
+         const Data* rhs,
+         const DataOps* ops);
 
 extern const DataOps LA_INT_OPS;
 extern const DataOps LA_DOUBLE_OPS;
